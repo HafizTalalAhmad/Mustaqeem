@@ -1,0 +1,400 @@
+:root {
+  --bg: #f3efe7;
+  --panel: #fffdf8;
+  --panel-strong: #f8f3ea;
+  --ink: #172428;
+  --muted: #5f6e71;
+  --line: rgba(23, 36, 40, 0.12);
+  --accent: #af5425;
+  --accent-strong: #8d3e15;
+  --accent-soft: rgba(175, 84, 37, 0.08);
+  --green: #0d685e;
+  --shadow: 0 18px 44px rgba(22, 34, 38, 0.12);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(175, 84, 37, 0.12), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(13, 104, 94, 0.1), transparent 20%),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.sidebar {
+  background: #1a262a;
+  color: #f5f0e6;
+  padding: 28px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+}
+
+.brand-kicker,
+.workspace-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brand h1 {
+  font-size: 2rem;
+  margin: 10px 0 8px;
+}
+
+.brand p {
+  margin: 0;
+  color: rgba(245, 240, 230, 0.76);
+  line-height: 1.55;
+}
+
+.sidebar-section {
+  margin-top: 22px;
+}
+
+.sidebar label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: rgba(245, 240, 230, 0.82);
+}
+
+.sidebar input,
+.sidebar select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f0e6;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.form-nav {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f5f0e6;
+  border-radius: 14px;
+  padding: 12px 13px;
+  cursor: pointer;
+}
+
+.nav-btn small {
+  display: block;
+  color: rgba(245, 240, 230, 0.6);
+  margin-top: 4px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.workspace {
+  padding: 28px;
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.workspace-header h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.workspace-header p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 760px;
+}
+
+.workspace-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ghost-btn {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 11px 16px;
+  cursor: pointer;
+}
+
+.workspace-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 18px;
+}
+
+.metric-card,
+.info-card,
+.form-shell,
+.region-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.metric-card {
+  padding: 16px 18px;
+}
+
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.metric-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.35rem;
+}
+
+.canvas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px;
+}
+
+.canvas-main {
+  min-width: 0;
+}
+
+.canvas-side {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.info-card {
+  padding: 18px;
+}
+
+.info-card h3 {
+  margin: 0 0 12px;
+}
+
+.info-card p,
+.info-card li {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.form-shell {
+  padding: 22px;
+}
+
+.form-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.meta-pill {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.region-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.region-card {
+  padding: 18px;
+}
+
+.region-card h3 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  grid-column: span 4;
+  display: grid;
+  gap: 7px;
+}
+
+.field.span-6 {
+  grid-column: span 6;
+}
+
+.field.span-8 {
+  grid-column: span 8;
+}
+
+.field.span-12 {
+  grid-column: span 12;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 13px;
+  color: var(--ink);
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.field-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.primary-btn,
+.secondary-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary-btn {
+  background: rgba(13, 104, 94, 0.1);
+  color: var(--green);
+}
+
+.inline-summary {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--panel-strong);
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.empty-state {
+  padding: 36px 22px;
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+@media (max-width: 1220px) {
+  .canvas-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .canvas-side {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .workspace-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    padding: 18px;
+  }
+
+  .workspace-header {
+    flex-direction: column;
+  }
+
+  .workspace-metrics,
+  .canvas-side {
+    grid-template-columns: 1fr;
+  }
+
+  .field,
+  .field.span-6,
+  .field.span-8,
+  .field.span-12 {
+    grid-column: span 12;
+  }
+}

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mustaqeem Construction ERP</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: rgba(255, 252, 247, 0.92);
+      --ink: #1c2b2d;
+      --muted: #5a6a6c;
+      --accent: #bb5a2a;
+      --accent-2: #1e6b63;
+      --line: rgba(28, 43, 45, 0.12);
+      --shadow: 0 18px 50px rgba(19, 31, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(187, 90, 42, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(30, 107, 99, 0.14), transparent 22%),
+        linear-gradient(180deg, #f7f1e8 0%, var(--bg) 100%);
+    }
+
+    .hero {
+      padding: 64px 24px 34px;
+    }
+
+    .hero-wrap,
+    .content {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.96;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 18px 0 0;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      padding: 0 0 40px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .metric {
+      background: linear-gradient(180deg, rgba(255,255,255,0.84), rgba(247,241,232,0.92));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .roadmap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .roadmap-item {
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+    }
+
+    .files a {
+      display: block;
+      color: var(--accent-2);
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .files a:hover {
+      text-decoration: underline;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(30, 107, 99, 0.1);
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      border: 1px solid rgba(30, 107, 99, 0.15);
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 920px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .metric-row,
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 42px;
+      }
+
+      .metric-row,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-2 {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-wrap">
+      <div class="eyebrow">Oracle APEX ERP Blueprint</div>
+      <h1>Mustaqeem Construction ERP</h1>
+      <p>
+        A project-first ERP foundation for manpower supply and contracting businesses,
+        designed around Oracle APEX, Oracle Database, strong financial control, and
+        future-ready API and agent integration.
+      </p>
+      <div class="tag-row">
+        <div class="tag">Project Management</div>
+        <div class="tag">HRM & Payroll</div>
+        <div class="tag">Inventory</div>
+        <div class="tag">Fixed Assets</div>
+        <div class="tag">Gate Operations</div>
+        <div class="tag">Cash & Bank</div>
+        <div class="tag">Accounts</div>
+        <div class="tag">Reporting</div>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><strong>8</strong><span>Core ERP domains</span></div>
+        <div class="metric"><strong>2</strong><span>Construction operating models</span></div>
+        <div class="metric"><strong>400+</strong><span>Lines of Oracle schema</span></div>
+        <div class="metric"><strong>API</strong><span>Ready for bank, mobile, agent flows</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="content">
+    <section class="panel">
+      <h2>Functional Scope</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Project Management</h3>
+          <ul>
+            <li>Project master, budget, BOQ, resource plans</li>
+            <li>Variation orders, billing, progress reporting</li>
+            <li>Separate flows for manpower and contracting projects</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>HRM & Payroll</h3>
+          <ul>
+            <li>Employee onboarding, documents, assignments</li>
+            <li>Attendance, overtime, leave, loans, payroll runs</li>
+            <li>Integrated payroll posting to accounts and projects</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Inventory & Procurement</h3>
+          <ul>
+            <li>Item master, PR, RFQ, PO, GRN, stock issue and transfer</li>
+            <li>Project material consumption and store controls</li>
+            <li>Project and cost code visibility on stock transactions</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Finance & Bank</h3>
+          <ul>
+            <li>COA, vouchers, AP, AR, receipts, payments</li>
+            <li>Bank account mapping and reconciliation workbench</li>
+            <li>Future direct bank feed integration support</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Fixed Assets</h3>
+          <ul>
+            <li>Acquisition, capitalization, transfer, maintenance</li>
+            <li>Depreciation, disposal, verification</li>
+            <li>Custodian, location, and project assignment tracking</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Gate Module</h3>
+          <ul>
+            <li>Worker, visitor, vehicle, material, and equipment movement</li>
+            <li>Site-level access and control support</li>
+            <li>Linked to attendance, stock, and asset flows</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Build Assets</h2>
+      <div class="files">
+        <a href="README.md">README</a>
+        <a href="docs/solution-architecture.md">Solution Architecture</a>
+        <a href="docs/module-functional-requirements.md">Module Requirements</a>
+        <a href="apex/application-blueprint.md">APEX Application Blueprint</a>
+        <a href="apex/forms/README.md">APEX Form Pack</a>
+        <a href="apex/forms/phase-01-forms.md">Phase 1 Forms</a>
+        <a href="apex/forms/phase-02-forms.md">Phase 2 Forms</a>
+        <a href="apex/forms/phase-03-forms.md">Phase 3 Forms</a>
+        <a href="apex/forms/phase-04-forms.md">Phase 4 Forms</a>
+        <a href="apex/forms/phase-05-forms.md">Phase 5 Forms</a>
+        <a href="apex/implementation/README.md">APEX Implementation Specs</a>
+        <a href="apex/implementation/project-management-phase-02-pages.md">PM Page Build Specs</a>
+        <a href="apex/implementation/project-management-page-process-flows.md">PM Process Flows</a>
+        <a href="apex/implementation/project-management-page-properties.md">PM Page Properties</a>
+        <a href="apex/implementation/finance-hrm-pages.md">Finance & HRM Specs</a>
+        <a href="apex/implementation/supplychain-assets-gate-pages.md">Inventory/Assets/Gate Specs</a>
+        <a href="apex/implementation/apex-developer-build-checklist.md">APEX Build Checklist</a>
+        <a href="docs/deployment-runbook.md">Deployment Runbook</a>
+        <a href="docs/future-objects-roadmap.md">Future Objects Roadmap</a>
+        <a href="db/packages_extensions.sql">Packages Extensions</a>
+        <a href="db/seed_data_extensions.sql">Seed Data Extensions</a>
+        <a href="prototype/index.html">Browser Form Prototype</a>
+        <a href="db/schema.sql">Oracle Schema</a>
+        <a href="db/packages.sql">PL/SQL Packages</a>
+        <a href="docs/api-agent-integration.md">API & Agent Integration</a>
+        <a href="docs/reporting-catalog.md">Reporting Catalog</a>
+      </div>
+    </aside>
+
+    <section class="panel span-2">
+      <h2>Implementation Roadmap</h2>
+      <div class="roadmap">
+        <div class="roadmap-item"><strong>Phase 1:</strong> Foundation, setup masters, security, projects, employees, COA, posting engine.</div>
+        <div class="roadmap-item"><strong>Phase 2:</strong> HRM, attendance, payroll, project costing, AP/AR, cash, bank, approvals, standard reports.</div>
+        <div class="roadmap-item"><strong>Phase 3:</strong> Inventory, procurement, fixed assets, gate controls, site operations.</div>
+        <div class="roadmap-item"><strong>Phase 4:</strong> Bank APIs, biometric sync, mobile attendance interfaces, agent-driven workflows.</div>
+        <div class="roadmap-item"><strong>Phase 5:</strong> Executive dashboards, forecasting, optimization, and AI-ready analytics.</div>
+      </div>
+    </section>
+
+    <section class="panel span-2">
+      <h2>Phase Pack</h2>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="docs/phases/phase-01-foundation.md">Phase 1</a></h3>
+          <ul>
+            <li>Foundation, security, masters, project and employee base records</li>
+            <li>COA, bank setup, posting control, APEX shell</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="docs/phases/phase-02-core-operations.md">Phase 2</a></h3>
+          <ul>
+            <li>Budgets, attendance, payroll, finance core</li>
+            <li>Bank reconciliation and project cost reporting</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="docs/phases/phase-03-operations-control.md">Phase 3</a></h3>
+          <ul>
+            <li>Inventory, procurement, assets, gate control</li>
+            <li>Material issue and operational traceability</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="docs/phases/phase-04-integrations-mobile.md">Phase 4</a></h3>
+          <ul>
+            <li>Integrations, subcontracting, billing, mobile readiness</li>
+            <li>Bank feeds, external attendance, API monitoring</li>
+          </ul>
+        </article>
+        <article class="card span-2">
+          <h3><a href="docs/phases/phase-05-analytics-optimization.md">Phase 5</a></h3>
+          <ul>
+            <li>Dashboards, KPIs, forecasting, optimization, AI-safe reporting</li>
+            <li>Executive command center and alerting layer</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel span-2">
+      <h2>Form Pack</h2>
+      <div class="grid">
+        <article class="card">
+          <h3><a href="prototype/index.html">Live Form Prototype</a></h3>
+          <ul>
+            <li>Browser-based data entry screens across all five phases</li>
+            <li>Searchable forms, real inputs, actions, and validation notes</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/project-management-phase-02-pages.md">APEX Build Specs</a></h3>
+          <ul>
+            <li>Page numbers, items, LOVs, validations, DML, and process guidance</li>
+            <li>Focused on Project Management Marketing, Tendering, Operations, and Site Work</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/project-management-page-process-flows.md">APEX Process Flows</a></h3>
+          <ul>
+            <li>Button actions, submit logic, branches, and lifecycle behaviors</li>
+            <li>Covers move-to-tendering, tender approval, task progress, and issue handling</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/project-management-page-properties.md">APEX Page Properties</a></h3>
+          <ul>
+            <li>Exact item types, defaults, LOVs, read-only rules, and branch matrix</li>
+            <li>Focused on PM pages 2101-2405</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/finance-hrm-pages.md">Finance & HRM Pack</a></h3>
+          <ul>
+            <li>Pages, shared LOVs, process flows, properties, and condition matrix</li>
+            <li>Covers employees, attendance, payroll, vouchers, AP/AR, and bank reconciliation</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/supplychain-assets-gate-pages.md">Supply Chain & Gate Pack</a></h3>
+          <ul>
+            <li>Pages, shared components, process flows, and page properties</li>
+            <li>Covers items, warehouses, procurement, stock, assets, and gate operations</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="docs/deployment-runbook.md">Deployment Runbook</a></h3>
+          <ul>
+            <li>Exact execution order for schema, packages, seed data, and APEX build</li>
+            <li>Includes validation steps and go-live notes</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/implementation/apex-developer-build-checklist.md">APEX Build Checklist</a></h3>
+          <ul>
+            <li>Page-level implementation checklist for the APEX developer</li>
+            <li>Covers shared setup, module build order, and validation tasks</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="docs/future-objects-roadmap.md">Future Objects Roadmap</a></h3>
+          <ul>
+            <li>Tracks extension tables for procurement, leave, AP/AR, workflows, and depreciation</li>
+            <li>Separates future production objects from the base schema for staged rollout</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/form-standards.md">Form Standards</a></h3>
+          <ul>
+            <li>Shared APEX page patterns, naming, validations, and actions</li>
+            <li>Reusable standards for masters, transactions, and approvals</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/phase-01-forms.md">Phase 1 Forms</a></h3>
+          <ul>
+            <li>User, role, company, branch, party, bank, COA, project, employee</li>
+            <li>Foundation forms with setup and control focus</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/phase-02-forms.md">Phase 2 Forms</a></h3>
+          <ul>
+            <li>Budgets, attendance, leave, payroll, vouchers, AP, AR, reconciliation</li>
+            <li>Operational and finance core forms</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/phase-03-forms.md">Phase 3 Forms</a></h3>
+          <ul>
+            <li>Inventory, procurement, assets, worker entry, gate pass, equipment movement</li>
+            <li>Stores and operations control forms</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/phase-04-forms.md">Phase 4 Forms</a></h3>
+          <ul>
+            <li>Integrations, bank feeds, subcontracting, IPC, retention, sync monitoring</li>
+            <li>External system and commercial workflow forms</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3><a href="apex/forms/phase-05-forms.md">Phase 5 Forms</a></h3>
+          <ul>
+            <li>KPI, dashboard filters, alerts, AI review and reporting governance</li>
+            <li>Analytics and management layer forms</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel span-2">
+      <h2>Construction-Specific Design</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Manpower Projects</h3>
+          <ul>
+            <li>Client billing basis by worker category and cycle</li>
+            <li>Overtime billing rules and salary recovery model</li>
+            <li>Deployment targets, camp and transport allocation</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Contracting Projects</h3>
+          <ul>
+            <li>BOQ, tender and budget controls</li>
+            <li>Material issue and subcontract cost tracking</li>
+            <li>Milestone billing, retention, progress certification</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

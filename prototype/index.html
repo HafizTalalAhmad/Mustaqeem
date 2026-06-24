@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mustaqeem ERP Form Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-kicker">Oracle APEX ERP Prototype</div>
+        <h1>Mustaqeem</h1>
+        <p>Construction ERP data entry forms organized by phase.</p>
+      </div>
+
+      <div class="sidebar-section">
+        <label for="phaseSelect">Phase</label>
+        <select id="phaseSelect"></select>
+      </div>
+
+      <div class="sidebar-section">
+        <label for="formSearch">Find Form</label>
+        <input id="formSearch" type="search" placeholder="Search forms, modules, fields">
+      </div>
+
+      <nav id="formNav" class="form-nav" aria-label="Form navigation"></nav>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <div class="workspace-kicker">Data Entry Workspace</div>
+          <h2 id="formTitle">Loading forms</h2>
+          <p id="formSubtitle">Choose a phase and form from the left panel.</p>
+        </div>
+        <div class="workspace-actions">
+          <button type="button" class="ghost-btn" id="prevFormBtn">Previous</button>
+          <button type="button" class="ghost-btn" id="nextFormBtn">Next</button>
+        </div>
+      </header>
+
+      <section class="workspace-metrics">
+        <article class="metric-card">
+          <span>Current Phase</span>
+          <strong id="metricPhase">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Module</span>
+          <strong id="metricModule">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Fields</span>
+          <strong id="metricFields">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Regions</span>
+          <strong id="metricRegions">0</strong>
+        </article>
+      </section>
+
+      <section class="canvas-layout">
+        <div class="canvas-main">
+          <div id="formCanvas"></div>
+        </div>
+        <aside class="canvas-side">
+          <section class="info-card">
+            <h3>Form Notes</h3>
+            <p id="formPurpose">-</p>
+          </section>
+
+          <section class="info-card">
+            <h3>Validations</h3>
+            <ul id="validationList"></ul>
+          </section>
+
+          <section class="info-card">
+            <h3>Actions</h3>
+            <ul id="actionList"></ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
